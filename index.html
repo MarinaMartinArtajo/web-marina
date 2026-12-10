@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marina Martín-Artajo | Psicoterapeuta y Psicóloga Forense en Madrid</title>
+  <meta name="description" content="Consulta de Psicoterapia y Psicología Forense de Marina Martín-Artajo en Madrid (Calle Miguel Ángel, 6). Colegiada M-15104. Centro Sanitario CS11415.">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Tipografías Google Fonts: Source Serif 4 (Q limpia y clásica sin florituras) + Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,500&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#FAFBF9',
+            sage: {
+              50: '#F4F7F2',
+              100: '#E6EDE3',
+              200: '#DCE5D7',
+              300: '#C0D0B8',
+              400: '#9FB396', // Color principal del logotipo de Marina
+              500: '#829978',
+              600: '#647A5B',
+              700: '#4D5E46',
+            },
+            ink: {
+              DEFAULT: '#2D332B',
+              soft: '#555E53',
+              muted: '#7B8479',
+            }
+          },
+          fontFamily: {
+            serif: ['"Source Serif 4"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FAFBF9;
+      color: #2D332B;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Transición suave al cambiar de pestaña */
+    .tab-panel {
+      display: none;
+      animation: fadeSlideIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Barra de desplazamiento elegante para las cajitas de currículum */
+    .cv-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .cv-scroll::-webkit-scrollbar-track {
+      background: #F4F7F2;
+      border-radius: 9999px;
+    }
+    .cv-scroll::-webkit-scrollbar-thumb {
+      background: #C0D0B8;
+      border-radius: 9999px;
+    }
+    .cv-scroll::-webkit-scrollbar-thumb:hover {
+      background: #9FB396;
+    }
+
+    /* Efecto suave de viñeta / difuminado en bordes para las fotos de consulta */
+    .consultation-soft-frame {
+      position: relative;
+      overflow: hidden;
+    }
+    .consultation-soft-frame::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      box-shadow: inset 0 0 38px 18px #FAFBF9;
+      pointer-events: none;
+      border-radius: 1.25rem;
+    }
+
+    /* Estilo limpio para details/summary */
+    details > summary {
+      list-style: none;
+    }
+    details > summary::-webkit-details-marker {
+      display: none;
+    }
+    details[open] .chevron-icon {
+      transform: rotate(180deg);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-sage-200 selection:text-ink">
+
+  <!-- ===================================================================== -->
+  <!-- CABECERA STICKY MINIMALISTA                                           -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-paper/90 backdrop-blur-md border-b border-sage-200/70 transition-all">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3.5 md:py-4 gap-3">
+        
+        <!-- Identidad y Logotipo Personal Vectorizado -->
+        <button onclick="switchTab('quien-soy')" class="flex items-center gap-3.5 text-left group focus:outline-none">
+          <svg class="w-11 h-11 shrink-0 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logotipo Marina Martín-Artajo">
+            <defs>
+              <linearGradient id="marinaSageGrad" x1="65" y1="8" x2="95" y2="112" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#DCE5D7"/>
+                <stop offset="55%" stop-color="#B5C6AD"/>
+                <stop offset="100%" stop-color="#9FB396"/>
+              </linearGradient>
+            </defs>
+            <!-- Trazo fino izquierdo en gris neutro -->
+            <path d="M62 11C33.8335 11 11 33.8335 11 62C11 90.1665 33.8335 113 62 113" stroke="#B4B8B2" stroke-width="1.35" stroke-linecap="round"/>
+            <path d="M64 13.5C37.2 14.5 16 36.2 16 62.5C16 88.8 37.2 110.5 64 111.5" stroke="#C8CCC6" stroke-width="1" stroke-linecap="round"/>
+            <path d="M62 11V21.5C64 21.5 66 21.8 67.5 22.3" stroke="#B4B8B2" stroke-width="1.2"/>
+            <path d="M62 113V76.5C65.5 76.2 68.5 74.8 71 72.5" stroke="#B4B8B2" stroke-width="1.2"/>
+            <!-- Semiluna / Arco derecho en verde salvia degradado -->
+            <path d="M67.5 8.5C95.3904 10.6 117 33.85 117 62C117 90.15 95.3904 113.4 67.5 115.5V82.5C77.5 80.5 85 72.1 85 62C85 51.9 77.5 43.5 67.5 41.5V8.5Z" fill="url(#marinaSageGrad)"/>
+          </svg>
+
+          <div>
+            <span class="block font-serif text-2xl sm:text-[26px] font-semibold tracking-tight text-ink leading-none">
+              Marina Martín-Artajo
+            </span>
+            <span class="block text-xs sm:text-[13px] text-ink-soft tracking-wide mt-1">
+              Psicoterapia · Psicología Forense · Docencia
+            </span>
+          </div>
+        </button>
+
+        <!-- 4 Pestañas de Navegación -->
+        <nav aria-label="Navegación principal" class="flex items-center justify-between sm:justify-start gap-1 sm:gap-2 overflow-x-auto pb-1 md:pb-0">
+          <button id="nav-quien-soy" onclick="switchTab('quien-soy')" class="nav-btn active px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-all duration-200 bg-sage-200/80 text-ink shadow-xs">
+            Quién soy
+          </button>
+          <button id="nav-psicoterapia" onclick="switchTab('psicoterapia')" class="nav-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-all duration-200 text-ink-soft hover:text-ink hover:bg-sage-100/70">
+            Psicoterapia
+          </button>
+          <button id="nav-forense" onclick="switchTab('forense')" class="nav-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-all duration-200 text-ink-soft hover:text-ink hover:bg-sage-100/70">
+            Psicología Forense
+          </button>
+          <button id="nav-docencia" onclick="switchTab('docencia')" class="nav-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-all duration-200 text-ink-soft hover:text-ink hover:bg-sage-100/70">
+            Docencia
+          </button>
+        </nav>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- CONTENIDO PRINCIPAL (4 PESTAÑAS INTERACTIVAS)                         -->
+  <!-- ===================================================================== -->
+  <main class="flex-grow max-w-4xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+
+    <!-- =================================================================== -->
+    <!-- PESTAÑA 1: QUIÉN SOY (PORTADA)                                      -->
+    <!-- =================================================================== -->
+    <section id="tab-quien-soy" class="tab-panel active">
+      <div class="bg-white rounded-3xl border border-sage-200/60 shadow-xs p-6 sm:p-10 md:p-12">
+        
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 items-start">
+          
+          <!-- Columna de Retrato de Marina en su consulta -->
+          <div class="md:col-span-5 flex flex-col items-center">
+            <div class="relative w-full max-w-sm rounded-2xl overflow-hidden border border-sage-200 bg-sage-50 shadow-xs">
+              <img 
+                id="img-marina"
+                src="foto-marina.jpg" 
+                alt="Marina Martín-Artajo en su consulta de Madrid" 
+                class="w-full aspect-[3/4] object-cover object-center"
+                onerror="tryNextExtension(this, 'foto-marina', 'fallback-marina')"
+              >
+              
+              <!-- Placeholder SVG sutil en verde salvia si aún no existe el archivo local -->
+              <div id="fallback-marina" class="hidden w-full aspect-[3/4] bg-gradient-to-b from-sage-100 to-sage-200/60 flex flex-col items-center justify-center p-6 text-center">
+                <div class="w-20 h-20 rounded-full bg-white/80 flex items-center justify-center mb-4 shadow-xs text-sage-600">
+                  <svg class="w-10 h-10" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/>
+                  </svg>
+                </div>
+                <p class="font-serif text-xl text-ink font-semibold">Marina Martín-Artajo</p>
+                <p class="text-xs text-ink-soft mt-1 leading-relaxed">Coloca <code class="bg-white/70 px-1.5 py-0.5 rounded">foto-marina.jpg</code> en la misma carpeta o usa el botón de abajo.</p>
+              </div>
+            </div>
+
+            <!-- Botón discreto de prueba para cargar la foto local desde el ordenador -->
+            <label class="local-preview-tool mt-2.5 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-sage-50 hover:bg-sage-100 border border-sage-200 text-xs text-sage-700 font-medium cursor-pointer transition-colors">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5"/>
+              </svg>
+              <span>Probar mi foto aquí</span>
+              <input type="file" accept="image/*" class="hidden" onchange="previewLocalImage(event, 'img-marina', 'fallback-marina')">
+            </label>
+
+            <!-- Bloque de acreditaciones oficiales justo debajo del retrato -->
+            <div class="w-full max-w-sm mt-4 space-y-2.5">
+              <!-- 1. Colegio Oficial de la Psicología de Madrid -->
+              <div class="flex items-center gap-3 bg-paper px-3.5 py-2.5 rounded-xl border border-sage-200/70">
+                <svg class="w-9 h-9 shrink-0" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Colegio Oficial de la Psicología de Madrid">
+                  <path d="M12 22L28 34V12L12 22Z" fill="#009CA6"/>
+                  <path d="M30 34C30 26 42 15 48 13C49 12.7 50 13.5 49.5 14.5C45 24 35 31 35 38V54C35 55.5 33.5 56.5 32 56.5C30.5 56.5 30 55.5 30 54V34Z" fill="#A5D8DD"/>
+                </svg>
+                <div class="text-[11.5px] leading-snug">
+                  <p class="font-medium text-ink">Colegio Oficial de la Psicología de Madrid</p>
+                  <p class="text-ink-soft">Colegiada N.º <strong class="text-ink font-semibold">M-15104</strong></p>
+                </div>
+              </div>
+
+              <!-- 2. Comunidad de Madrid · Centro Sanitario -->
+              <div class="flex items-center gap-3 bg-paper px-3.5 py-2.5 rounded-xl border border-sage-200/70">
+                <svg class="w-8 h-8 shrink-0 rounded-xs" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Comunidad de Madrid">
+                  <rect width="60" height="60" rx="4" fill="#E32629"/>
+                  <path d="M12 21L13.1 24.3H16.6L13.8 26.3L14.8 29.6L12 27.6L9.2 29.6L10.2 26.3L7.4 24.3H10.9L12 21Z" fill="white"/>
+                  <path d="M24 21L25.1 24.3H28.6L25.8 26.3L26.8 29.6L24 27.6L21.2 29.6L22.2 26.3L19.4 24.3H22.9L24 21Z" fill="white"/>
+                  <path d="M36 21L37.1 24.3H40.6L37.8 26.3L38.8 29.6L36 27.6L33.2 29.6L34.2 26.3L31.4 24.3H34.9L36 21Z" fill="white"/>
+                  <path d="M48 21L49.1 24.3H52.6L49.8 26.3L50.8 29.6L48 27.6L45.2 29.6L46.2 26.3L43.4 24.3H46.9L48 21Z" fill="white"/>
+                  <path d="M18 32L19.1 35.3H22.6L19.8 37.3L20.8 40.6L18 38.6L15.2 40.6L16.2 37.3L13.4 35.3H16.9L18 32Z" fill="white"/>
+                  <path d="M30 32L31.1 35.3H34.6L31.8 37.3L32.8 40.6L30 38.6L27.2 40.6L28.2 37.3L25.4 35.3H28.9L30 32Z" fill="white"/>
+                  <path d="M42 32L43.1 35.3H46.6L43.8 37.3L44.8 40.6L42 38.6L39.2 40.6L40.2 37.3L37.4 35.3H40.9L42 32Z" fill="white"/>
+                </svg>
+                <div class="text-[11.5px] leading-snug">
+                  <p class="font-medium text-ink">Comunidad de Madrid</p>
+                  <p class="text-ink-soft">Centro Sanitario autorizado N.º <strong class="text-ink font-semibold">CS11415</strong></p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Columna de Texto Personal -->
+          <div class="md:col-span-7 space-y-5">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sage-100/80 text-sage-700 text-xs font-medium tracking-wide">
+              <span class="w-1.5 h-1.5 rounded-full bg-sage-500"></span>
+              Madrid · Consulta y acompañamiento
+            </div>
+
+            <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-ink leading-tight">
+              Quién soy
+            </h1>
+
+            <div class="space-y-4 text-[15.5px] sm:text-base text-ink/90 leading-[1.78] font-normal">
+              <p>
+                Soy madre, hija, hermana, amiga, exmujer, mujer y medio abuela. Vengo de una familia inmensa, de muchos hermanos, tíos, primos y abuelos, con las leyendas de los bisabuelos y de algún tatarabuelo, y una nueva generación que no para de crecer. Quizá por eso me fascinan las familias, sus dinámicas, sus estructuras y sus historias.
+              </p>
+              <p>
+                De mi familia heredé el amor por el campo, la naturaleza, los animales y las plantas, el gusto por la cocina, la lectura y el conocimiento, y una forma viajera de estar en el mundo que me ha permitido conocer otras culturas. La música me acompaña siempre; me encantaría saber tocarla, pero ese talento no me tocó. Bailo, esquío y navego. Tuve mi época de correr, de escalar y de montar en bicicleta. Hoy mi nueva pasión es la inteligencia artificial.
+              </p>
+              <p>
+                Además del español, hablo inglés y portugués, por lo que podemos hacer terapia o trabajar juntos en cualquiera de estos idiomas con total tranquilidad.
+              </p>
+              <p>
+                He disfrutado mucho de la maternidad. La vida también me ha traído pérdidas importantes, y la pandemia dejó en mí una huella que cambió, para bien, mi forma de estar en la vida. Cultivo la parte espiritual y me cuido todo lo que puedo.
+              </p>
+            </div>
+
+            <!-- Accesos rápidos a las tres áreas -->
+            <div class="pt-3 flex flex-wrap gap-2">
+              <button onclick="switchTab('psicoterapia')" class="text-xs sm:text-sm px-3.5 py-1.5 rounded-full border border-sage-300 text-sage-700 hover:bg-sage-100/70 transition-colors">
+                Conocer mi trabajo en Psicoterapia →
+              </button>
+              <button onclick="switchTab('forense')" class="text-xs sm:text-sm px-3.5 py-1.5 rounded-full border border-sage-300 text-sage-700 hover:bg-sage-100/70 transition-colors">
+                Psicología Forense →
+              </button>
+              <button onclick="switchTab('docencia')" class="text-xs sm:text-sm px-3.5 py-1.5 rounded-full border border-sage-300 text-sage-700 hover:bg-sage-100/70 transition-colors">
+                Docencia →
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cuadro de invitación (Quién soy) -->
+        <div class="mt-9 rounded-2xl bg-sage-100/75 border border-sage-200 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <p class="text-sm sm:text-[15px] text-ink leading-relaxed">
+            Si quieres saber algo más sobre los cursos que he impartido o sobre mi trayectoria, escríbeme un WhatsApp al <strong class="font-semibold">616 60 99 20</strong> o un correo a <a href="mailto:mmartajo@cop.es" class="underline decoration-sage-500 underline-offset-2 hover:text-sage-700 font-medium">mmartajo@cop.es</a>.
+          </p>
+          <div class="flex items-center gap-2.5 shrink-0">
+            <a href="https://wa.me/34616609920" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-sage-500 hover:bg-sage-600 text-white text-sm font-medium transition-colors shadow-xs">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+              <span>WhatsApp</span>
+            </a>
+            <a href="mailto:mmartajo@cop.es" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-white hover:bg-sage-50 text-ink border border-sage-300 text-sm font-medium transition-colors">
+              <span>Correo</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PESTAÑA 2: PSICOTERAPIA                                             -->
+    <!-- =================================================================== -->
+    <section id="tab-psicoterapia" class="tab-panel">
+      <div class="bg-white rounded-3xl border border-sage-200/60 shadow-xs p-6 sm:p-10 md:p-12">
+        
+        <div class="mb-7">
+          <span class="text-xs uppercase tracking-widest text-sage-600 font-semibold">Área Clínica · Centro Sanitario CS11415</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-ink mt-1">
+            Psicoterapia
+          </h2>
+        </div>
+
+        <!-- Imagen suave de las dos butacas de la consulta -->
+        <div class="mb-8 flex flex-col items-center">
+          <div class="consultation-soft-frame w-full rounded-2xl border border-sage-200/80 bg-sage-50">
+            <img 
+              id="img-psico"
+              src="consulta-butacas.jpg" 
+              alt="Espacio de psicoterapia en Calle Miguel Ángel, 6, Madrid" 
+              class="w-full max-h-[340px] object-cover object-center opacity-95"
+              onerror="tryNextExtension(this, 'consulta-butacas', 'fallback-psico')"
+            >
+            <!-- Placeholder SVG sutil en verde salvia si aún no existe el archivo local -->
+            <div id="fallback-psico" class="hidden w-full py-12 px-6 bg-gradient-to-r from-sage-100/70 via-sage-50 to-sage-100/70 flex flex-col items-center justify-center text-center">
+              <svg class="w-14 h-14 text-sage-500 mb-3" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="10" y="26" width="18" height="16" rx="3"/>
+                <path d="M8 32v12M30 32v12M12 42v6M26 42v6"/>
+                <rect x="36" y="26" width="18" height="16" rx="3"/>
+                <path d="M34 32v12M56 32v12M38 42v6M52 42v6"/>
+                <circle cx="32" cy="16" r="4" stroke-dasharray="2 2"/>
+              </svg>
+              <p class="font-serif text-xl text-ink font-semibold">La consulta · Espacio de encuentro</p>
+              <p class="text-xs text-ink-soft mt-1 max-w-md">Coloca <code class="bg-white/80 px-1.5 py-0.5 rounded">consulta-butacas.jpg</code> en la misma carpeta o usa el botón de abajo.</p>
+            </div>
+          </div>
+
+          <!-- Botón discreto de prueba para cargar la foto de la consulta -->
+          <label class="local-preview-tool mt-2.5 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-sage-50 hover:bg-sage-100 border border-sage-200 text-xs text-sage-700 font-medium cursor-pointer transition-colors">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5"/>
+            </svg>
+            <span>Probar foto de la consulta aquí</span>
+            <input type="file" accept="image/*" class="hidden" onchange="previewLocalImage(event, 'img-psico', 'fallback-psico')">
+          </label>
+        </div>
+
+        <!-- Texto completo de Psicoterapia -->
+        <div class="space-y-4 text-[15.5px] sm:text-base text-ink/90 leading-[1.8]">
+          <p>
+            Desde hace más de veinticinco años escucho, miro, conozco, acompaño y entiendo a personas únicas y maravillosamente diversas, en todo el espectro evolutivo, de 0 a más de 100 años. He tenido la suerte de ver empezar vidas y de acompañar otras hasta su final. Trabajo con personas de forma individual, con díadas, tríadas, familias grandes y, alguna vez, con algún grupo.
+          </p>
+          <p>
+            Me interesa la persona. Pongo el foco en ella, no en una etiqueta, un trastorno, un diagnóstico, un síntoma o una conducta aislada.
+          </p>
+          <p>
+            Me gusta mirar toda su historia, su recorrido por la vida, cómo han sido las personas importantes para ella… Veo lo que le duele, lo que puede sostener y lo que no soporta, lo que se le da bien y lo que se le da fatal… Lo que ha podido construir, lo que todavía no sabe que tiene y todo el potencial que guarda dentro.
+          </p>
+          <p>
+            Escucho el sufrimiento, la frustración y los síntomas, que se presentan de formas tan distintas como personas hay. Atiendo a cómo se manifiestan, al momento en que surgen, a cuánto pesan, a cada cuánto vuelven y al tiempo que llevan ahí. Ocupan un lugar importante en la vida de una persona, y hay que escucharlos para entenderlos y trabajar bien con ellos.
+          </p>
+          <p>
+            Antes de iniciar una psicoterapia, considero imprescindible conocer a fondo a la persona. Hay que empezar por el principio. Por eso dedico a este descubrimiento el tiempo que haga falta, a menudo varias sesiones. Miramos con detalle lo que le trae a consulta, su historia y su línea de vida, lo que yo observo y lo que pueden aportar otras pruebas y otras fuentes.
+          </p>
+          <p>
+            Mi estilo de trabajo es abierto, flexible y variado, con límites claros y una base científica sólida. Con los años y la formación continua he podido integrar distintas escuelas, miradas y corrientes. He tenido la fortuna de acompañar a personas de muchos países, de profesiones muy diversas, en momentos vitales distintos y con historias muy variadas.
+          </p>
+          <p>
+            En una época tan polarizada, la consulta es un refugio en Calle Miguel Ángel, 6 (Madrid) —y también en modalidad online cuando las circunstancias lo requieren—. Religión, raza, diversidad, sexualidad, género y conflictos de género, política, el final de la vida o su interrupción, las drogas… Aquí caben todos los temas y todas las creencias, sin juicio ni bandos. Al cruzar la puerta de mi consulta se entra en un espacio fuera del tiempo, donde solo hay una persona, una pareja o una familia que habla, y alguien que escucha, mira y acompaña. Quien viene lo está pasando mal por algo, y ese algo, cuando se ordenan bien las piezas de su historia, casi siempre puede entenderse. Desde ahí se avanza.
+          </p>
+          <p>
+            Me adapto a lo que cada persona necesita, en su momento y a su ritmo. Hay quien busca una intervención puntual; otras personas quieren estudiar su personalidad en profundidad; algunas necesitan un informe para otro facultativo; hay también quien desea hacer un recorrido terapéutico más focalizado o más prolongado en el tiempo; también podemos explorar el mapa de la historia familiar y ver si hay patrones que se repiten de una generación a otra; otras veces se trabaja directamente sobre un síntoma o una conducta concreta; y hay casos que requieren una colaboración especial con otros equipos interdisciplinares.
+          </p>
+          <p>
+            En función de lo que necesite la persona, el trabajo puede durar una única sesión o extenderse en el tiempo, con encuentros semanales, mensuales, semestrales o anuales, y hay quien vuelve al cabo de veinte años. La frecuencia la decidimos en común, a partir del motivo de consulta.
+          </p>
+          <p>
+            Me gusta ayudar a las personas a avanzar con lo que les duele y con lo que les ha pasado, a vivir con ilusión y con sentido, y a crecer a lo largo de toda su vida. Si quieres saber algo más de mí, te espero en <button onclick="switchTab('quien-soy')" class="text-sage-700 font-semibold underline decoration-sage-400 underline-offset-4 hover:text-ink transition-colors">¿Quién soy?</button>
+          </p>
+        </div>
+
+        <!-- Cuadro de invitación (Psicoterapia) -->
+        <div class="mt-9 rounded-2xl bg-sage-100/75 border border-sage-200 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <p class="text-sm sm:text-[15px] text-ink leading-relaxed">
+            Si crees que puedo acompañarte, a ti o a alguien cercano que pueda necesitarlo, escríbeme un WhatsApp al <strong class="font-semibold">616 60 99 20</strong> o un correo a <a href="mailto:mmartajo@cop.es" class="underline decoration-sage-500 underline-offset-2 hover:text-sage-700 font-medium">mmartajo@cop.es</a> y lo vamos hablando.
+          </p>
+          <div class="flex items-center gap-2.5 shrink-0">
+            <a href="https://wa.me/34616609920" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-sage-500 hover:bg-sage-600 text-white text-sm font-medium transition-colors shadow-xs">
+              <span>WhatsApp</span>
+            </a>
+            <a href="mailto:mmartajo@cop.es" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-white hover:bg-sage-50 text-ink border border-sage-300 text-sm font-medium transition-colors">
+              <span>Correo</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Cajita desplegable (<details>) con scroll interno: Trayectoria profesional -->
+        <details class="mt-7 border border-sage-200 rounded-2xl bg-paper overflow-hidden">
+          <summary class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-sage-50/80 transition-colors cursor-pointer">
+            <div class="flex items-center gap-2.5">
+              <span class="w-2 h-2 rounded-full bg-sage-400"></span>
+              <span class="font-serif text-xl font-semibold text-ink">Trayectoria profesional</span>
+              <span class="text-xs text-ink-muted hidden sm:inline">(1998 – actualidad)</span>
+            </div>
+            <span class="inline-flex items-center gap-1 text-xs font-medium text-sage-700 bg-sage-100 px-3 py-1 rounded-full">
+              <span>Ver recorrido</span>
+              <svg class="w-3.5 h-3.5 transition-transform duration-300 chevron-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </span>
+          </summary>
+
+          <div class="border-t border-sage-200/70">
+            <div class="cv-scroll max-h-72 overflow-y-auto p-5 sm:p-6 space-y-4 text-sm text-ink/90">
+              <div class="border-l-2 border-sage-300 pl-4">
+                <p class="font-semibold text-ink">2010 – actualidad · Consulta propia, Madrid (Calle Miguel Ángel, 6)</p>
+                <p class="text-ink-soft mt-0.5">Psicoterapeuta, psicóloga forense y supervisora de casos clínicos.</p>
+              </div>
+              <div class="border-l-2 border-sage-300 pl-4">
+                <p class="font-semibold text-ink">2003 – 2010 · Psyche, Instituto de Psiquiatría y Psicoterapia, Madrid</p>
+                <p class="text-ink-soft mt-0.5">Psicoterapeuta y psicóloga forense.</p>
+              </div>
+              <div class="border-l-2 border-sage-300 pl-4">
+                <p class="font-semibold text-ink">2000 – 2003 · Grupo Luria, Madrid</p>
+                <p class="text-ink-soft mt-0.5">Psicoterapeuta y profesora del claustro, responsable del área clínica y coordinadora de programas de outdoor training para directivos.</p>
+              </div>
+              <div class="border-l-2 border-sage-300 pl-4">
+                <p class="font-semibold text-ink">2000 – 2002 · Colegio Oficial de la Psicología de Madrid</p>
+                <p class="text-ink-soft mt-0.5">Coordinadora de la revista <em>Clínica y Salud</em>.</p>
+              </div>
+              <div class="border-l-2 border-sage-300 pl-4">
+                <p class="font-semibold text-ink">1998 – 1999 · University College London, Londres</p>
+                <p class="text-ink-soft mt-0.5">Psicoterapeuta en la unidad de consultas externas del Middlesex Hospital, Royal Free and University College London Medical School.</p>
+              </div>
+            </div>
+          </div>
+        </details>
+
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PESTAÑA 3: PSICOLOGÍA FORENSE                                       -->
+    <!-- =================================================================== -->
+    <section id="tab-forense" class="tab-panel">
+      <div class="bg-white rounded-3xl border border-sage-200/60 shadow-xs p-6 sm:p-10 md:p-12">
+        
+        <div class="mb-7">
+          <span class="text-xs uppercase tracking-widest text-sage-600 font-semibold">Peritaje y Acompañamiento Judicial</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-ink mt-1">
+            Psicología Forense
+          </h2>
+        </div>
+
+        <!-- Marco de imagen para consulta-forense.jpg + botón de carga local -->
+        <div class="mb-8 flex flex-col items-center">
+          <div class="consultation-soft-frame w-full rounded-2xl border border-sage-200/80 bg-sage-50">
+            <img 
+              id="img-forense"
+              src="consulta-forense.jpg" 
+              alt="Despacho de psicología forense con documentación, expedientes y ordenadores" 
+              class="w-full max-h-[360px] object-cover object-center opacity-95"
+              onerror="tryNextExtension(this, 'consulta-forense', 'fallback-forense')"
+            >
+            <!-- Placeholder SVG sutil en verde salvia si aún no existe el archivo local -->
+            <div id="fallback-forense" class="hidden w-full py-12 px-6 bg-gradient-to-r from-sage-100/70 via-sage-50 to-sage-100/70 flex flex-col items-center justify-center text-center">
+              <svg class="w-14 h-14 text-sage-500 mb-3" viewBox="0 0 80 68" fill="none">
+                <path d="M12 18C12 15.7909 13.7909 14 16 14H31L36 19H62C64.2091 19 66 20.7909 66 23V50C66 52.2091 64.2091 54 62 54H16C13.7909 54 12 52.2091 12 50V18Z" fill="#DCE5D7"/>
+                <rect x="20" y="10" width="38" height="36" rx="2" fill="#FFFFFF" stroke="#829978" stroke-width="1.2"/>
+                <path d="M27 19H51M27 25H47M27 31H42" stroke="#9FB396" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M10 28C10 26.3431 11.3431 25 13 25H33L38 29H67C68.6569 29 70 30.3431 70 32V53C70 55.2091 68.2091 57 66 57H14C11.7909 57 10 55.2091 10 53V28Z" fill="#9FB396" fill-opacity="0.85" stroke="#829978" stroke-width="1.2"/>
+              </svg>
+              <p class="font-serif text-xl text-ink font-semibold">Estudio pericial y documentación</p>
+              <p class="text-xs text-ink-soft mt-1 max-w-md">Coloca <code class="bg-white/80 px-1.5 py-0.5 rounded">consulta-forense.jpg</code> en la misma carpeta o usa el botón de abajo.</p>
+            </div>
+          </div>
+
+          <!-- Botón discreto de prueba para cargar la foto forense desde el ordenador -->
+          <label class="local-preview-tool mt-2.5 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-sage-50 hover:bg-sage-100 border border-sage-200 text-xs text-sage-700 font-medium cursor-pointer transition-colors">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5"/>
+            </svg>
+            <span>Probar foto forense aquí</span>
+            <input type="file" accept="image/*" class="hidden" onchange="previewLocalImage(event, 'img-forense', 'fallback-forense')">
+          </label>
+        </div>
+
+        <!-- Texto completo de Psicología Forense -->
+        <div class="space-y-4 text-[15.5px] sm:text-base text-ink/90 leading-[1.8]">
+          <p>
+            En 2002 me encontré con la salud mental en los tribunales. Nunca imaginé que aquello fuera a gustarme tanto. Desde entonces escucho, observo, investigo, comprendo y cuento lo que hay detrás de cada caso. Hoy formo parte del turno de oficio del Colegio Oficial de la Psicología de Madrid e intervengo como perito de parte.
+          </p>
+          <p>
+            Hay momentos en los que la salud mental entra en los tribunales y hace falta la valoración de alguien experto. Ahí es donde trabajo, elaborando informes periciales psicológicos, contrainformes técnicos y acudiendo a ratificar y defender cada dictamen en sala con rigor metodológico y claridad expositiva.
+          </p>
+          <p>
+            Mi mirada en lo forense es la misma que en la clínica, profunda y atenta a la complejidad de cada caso. Miro a cada persona, su historia, sus vínculos, cómo está viviendo lo que le pasa… Lo que cuenta y cómo lo cuenta, lo que calla, lo que sostiene y lo que ya no puede sostener…
+          </p>
+          <p>
+            Cada caso es distinto, pero todos tienen algo en común. Son personas inmersas en un proceso judicial, por decisión propia o sin haberlo elegido, en una parte o en la otra. Detrás de cada expediente hay alguien que lo está pasando mal.
+          </p>
+          <p>
+            Un buen peritaje exige un criterio fino, riguroso y actualizado. Con los años y la formación continua he ido afinando el mío. Se trata de ver lo que hay, sin añadir ni quitar. Investigo cada caso en profundidad, lo pongo por escrito con claridad y lo sostengo en sala.
+          </p>
+          <p>
+            Mantengo la neutralidad al mirar cada caso, también cuando trabajo para una sola parte. No busco culpables. Comprendo, valoro y lo cuento de forma que sea útil para quien tiene que decidir.
+          </p>
+          <p>
+            En el ámbito civil y laboral valoro todo aquello que necesite una mirada psicológica: lesiones y secuelas, discapacidad, acoso laboral o escolar, idoneidad parental y estudios documentales. En el ámbito penal valoro la imputabilidad y el impacto psicológico en víctimas de violencia y de abusos. Donde más he trabajado, por lo que la vida me ha ido trayendo, es en familia.
+          </p>
+          <p>
+            No siempre se trata de un informe. A veces acompaño a personas que atraviesan un proceso judicial, las ayudo a prepararse ante una situación jurídica compleja o a cuidar de sus hijos mientras dura el procedimiento. Lo hago desde la terapia, con una mirada forense, porque conozco bien cómo funcionan los procesos de familia. Siempre que es posible, intento evitar la judicialización y doy herramientas para llegar a acuerdos.
+          </p>
+          <p>
+            Me gusta que, en medio de un proceso difícil, las personas puedan entender lo que les está pasando, cuidar de los suyos y seguir adelante. Si quieres saber algo más de mí, te espero en <button onclick="switchTab('quien-soy')" class="text-sage-700 font-semibold underline decoration-sage-400 underline-offset-4 hover:text-ink transition-colors">¿Quién soy?</button>
+          </p>
+        </div>
+
+        <!-- Cuadro de invitación (Forense) -->
+        <div class="mt-9 rounded-2xl bg-sage-100/75 border border-sage-200 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <p class="text-sm sm:text-[15px] text-ink leading-relaxed">
+            Si trabajas en la abogacía, o estás ante un proceso y quieres saber si una valoración psicológica puede ayudarte, escríbeme un WhatsApp al <strong class="font-semibold">616 60 99 20</strong> o un correo a <a href="mailto:mmartajo@cop.es" class="underline decoration-sage-500 underline-offset-2 hover:text-sage-700 font-medium">mmartajo@cop.es</a> y lo vamos hablando.
+          </p>
+          <div class="flex items-center gap-2.5 shrink-0">
+            <a href="https://wa.me/34616609920" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-sage-500 hover:bg-sage-600 text-white text-sm font-medium transition-colors shadow-xs">
+              <span>WhatsApp</span>
+            </a>
+            <a href="mailto:mmartajo@cop.es" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-white hover:bg-sage-50 text-ink border border-sage-300 text-sm font-medium transition-colors">
+              <span>Correo</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Cajita desplegable (<details>) con scroll interno: Formación especializada -->
+        <details class="mt-7 border border-sage-200 rounded-2xl bg-paper overflow-hidden">
+          <summary class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-sage-50/80 transition-colors cursor-pointer">
+            <div class="flex items-center gap-2.5">
+              <span class="w-2 h-2 rounded-full bg-sage-400"></span>
+              <span class="font-serif text-xl font-semibold text-ink">Formación especializada</span>
+              <span class="text-xs text-ink-muted hidden sm:inline">(1991 – actualidad)</span>
+            </div>
+            <span class="inline-flex items-center gap-1 text-xs font-medium text-sage-700 bg-sage-100 px-3 py-1 rounded-full">
+              <span>Ver formación</span>
+              <svg class="w-3.5 h-3.5 transition-transform duration-300 chevron-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </span>
+          </summary>
+
+          <div class="border-t border-sage-200/70">
+            <div class="cv-scroll max-h-72 overflow-y-auto p-5 sm:p-6 space-y-4 text-sm text-ink/90">
+              <div class="border-l-2 border-sage-300 pl-4">
+                <p class="font-semibold text-ink">2024 – actualidad · Inteligencia artificial aplicada a la psicología</p>
+                <p class="text-ink-soft mt-0.5">Una formación heterogénea y en buena parte autodidacta, hecha de cursos online, seminarios, mesas redondas y podcasts especializados, que está dando forma a un proyecto propio.</p>
+              </div>
+              <div class="border-l-2 border-sage-300 pl-4">
+                <p class="font-semibold text-ink">2011 – 2012 · Observer Attachment</p>
+                <p class="text-ink-soft mt-0.5">Rotación de seis meses en la unidad de adolescentes del hospital de día del Instituto Psiquiátrico Montreal, Madrid.</p>
+              </div>
+              <div class="border-l-2 border-sage-300 pl-4">
+                <p class="font-semibold text-ink">2010 – 2013 · Grupo de estudio «Psicoanálisis hoy»</p>
+                <p class="text-ink-soft mt-0.5">De psicoanálisis aplicado integrador (más de 120 horas, con frecuencia mensual).</p>
+              </div>
+              <div class="border-l-2 border-sage-300 pl-4">
+                <p class="font-semibold text-ink">2009 – 2010 · Psicopatología en el desarrollo evolutivo</p>
+                <p class="text-ink-soft mt-0.5">Curso monográfico desde una perspectiva clínica (96 horas).</p>
+              </div>
+              <div class="border-l-2 border-sage-300 pl-4">
+                <p class="font-semibold text-ink">2003 – 2008 · Supervisión semanal de casos clínicos</p>
+                <p class="text-ink-soft mt-0.5">Durante cinco años.</p>
+              </div>
+              <div class="border-l-2 border-sage-300 pl-4">
+                <p class="font-semibold text-ink">2003 – 2005 · Especialista en Psicología Jurídica y Forense</p>
+                <p class="text-ink-soft mt-0.5">Pericial Corporativa (200 horas).</p>
+              </div>
+              <div class="border-l-2 border-sage-300 pl-4">
+                <p class="font-semibold text-ink">1998 – 1999 · Postgrado en Psicoterapia</p>
+                <p class="text-ink-soft mt-0.5">Royal Free and University College London Medical School (400 horas).</p>
+              </div>
+              <div class="border-l-2 border-sage-300 pl-4">
+                <p class="font-semibold text-ink">1997 · Acreditación en el Psicodiagnóstico de Rorschach</p>
+                <p class="text-ink-soft mt-0.5">Sistema comprehensivo de Exner (80 horas).</p>
+              </div>
+              <div class="border-l-2 border-sage-300 pl-4">
+                <p class="font-semibold text-ink">1991 – 1996 · Licenciatura en Psicología</p>
+                <p class="text-ink-soft mt-0.5">Especialidad en Psicología Clínica, Universidad Complutense de Madrid.</p>
+              </div>
+            </div>
+          </div>
+        </details>
+
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PESTAÑA 4: DOCENCIA                                                 -->
+    <!-- =================================================================== -->
+    <section id="tab-docencia" class="tab-panel">
+      <div class="bg-white rounded-3xl border border-sage-200/60 shadow-xs p-6 sm:p-10 md:p-12">
+        
+        <div class="mb-7">
+          <span class="text-xs uppercase tracking-widest text-sage-600 font-semibold">Supervisión de Casos y Formación</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-ink mt-1">
+            Docencia
+          </h2>
+        </div>
+
+        <!-- Texto completo de Docencia -->
+        <div class="space-y-4 text-[15.5px] sm:text-base text-ink/90 leading-[1.8]">
+          <p>
+            Enseñar ha sido, desde que empecé la carrera, una forma de compartir lo aprendido y lo vivido. He tenido experiencias en lugares muy variados (universidades, hospitales, colegios profesionales, escuelas de negocio, empresas, ayuntamientos y centros educativos), con públicos muy distintos (residentes MIR y PIR, estudiantes de grado y máster, colegas en ejercicio, alumnos de MBA, profesionales sanitarios, familias en escuelas de padres y alumnado de colegio), sobre temas muy diversos («Introducción a la psicoterapia psicodinámica», «Intervención breve en crisis», «Trastornos de la conducta alimentaria en niños y adolescentes», «Crisis, una oportunidad de cambio», «Conciliar es rentable para la persona», «Habilidades de motivación en el ámbito geriátrico», «Educar en valores», «Gestión del tiempo») y en momentos de mi vida muy diferentes.
+          </p>
+          <p>
+            Al inicio de mi carrera la docencia fue muy intensa. Hoy mi faceta docente más presente es la supervisión de casos clínicos y forenses, ayudando a otros colegas a pensar sus casos con calma y en profundidad.
+          </p>
+          <p>
+            Mi forma de enseñar no es ortodoxa ni académica. Hablo desde la experiencia, desde lo vivido en consulta y en mis casos forenses, desde lo que he estudiado y desde los temas en los que he podido profundizar. Muchas veces lo hago a través de la presentación de casos clínicos, siempre con el ánimo de transmitir, para que el conocimiento no se pierda.
+          </p>
+          <p>
+            Me gustaría seguir enseñando, porque es la faceta que tengo por explorar. En esta etapa de mi vida quiero dedicar parte de mi trabajo a la docencia en inteligencia artificial aplicada a la psicología, pensada para colegas de profesión. Si quieres saber algo más de mí, te espero en <button onclick="switchTab('quien-soy')" class="text-sage-700 font-semibold underline decoration-sage-400 underline-offset-4 hover:text-ink transition-colors">¿Quién soy?</button>
+          </p>
+        </div>
+
+        <!-- Cuadro de invitación (Docencia) -->
+        <div class="mt-9 rounded-2xl bg-sage-100/75 border border-sage-200 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <p class="text-sm sm:text-[15px] text-ink leading-relaxed">
+            Si buscas supervisión de casos o quieres contar conmigo para una formación, escríbeme un WhatsApp al <strong class="font-semibold">616 60 99 20</strong> o un correo a <a href="mailto:mmartajo@cop.es" class="underline decoration-sage-500 underline-offset-2 hover:text-sage-700 font-medium">mmartajo@cop.es</a> y lo vamos hablando.
+          </p>
+          <div class="flex items-center gap-2.5 shrink-0">
+            <a href="https://wa.me/34616609920" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-sage-500 hover:bg-sage-600 text-white text-sm font-medium transition-colors shadow-xs">
+              <span>WhatsApp</span>
+            </a>
+            <a href="mailto:mmartajo@cop.es" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-white hover:bg-sage-50 text-ink border border-sage-300 text-sm font-medium transition-colors">
+              <span>Correo</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Cajita desplegable (<details>) con scroll interno: Formación impartida -->
+        <details class="mt-7 border border-sage-200 rounded-2xl bg-paper overflow-hidden">
+          <summary class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-sage-50/80 transition-colors cursor-pointer">
+            <div class="flex items-center gap-2.5">
+              <span class="w-2 h-2 rounded-full bg-sage-400"></span>
+              <span class="font-serif text-xl font-semibold text-ink">Formación impartida</span>
+              <span class="text-xs text-ink-muted hidden sm:inline">(Clínica, organizacional y congresos)</span>
+            </div>
+            <span class="inline-flex items-center gap-1 text-xs font-medium text-sage-700 bg-sage-100 px-3 py-1 rounded-full">
+              <span>Ver cursos</span>
+              <svg class="w-3.5 h-3.5 transition-transform duration-300 chevron-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </span>
+          </summary>
+
+          <div class="border-t border-sage-200/70">
+            <div class="cv-scroll max-h-96 overflow-y-auto p-5 sm:p-6 space-y-6 text-sm text-ink/90">
+              
+              <!-- Subbloque 1: Ámbito clínico -->
+              <div>
+                <h3 class="font-serif text-lg font-semibold text-sage-700 mb-3 pb-1 border-b border-sage-200">Ámbito clínico</h3>
+                <div class="space-y-3">
+                  <div class="border-l-2 border-sage-300 pl-3.5">
+                    <p><strong class="text-ink">2017 – 2018</strong> · Presentación de casos en sesiones clínicas internas para profesionales de la salud mental en ejercicio. B-Mind, Madrid (3 horas).</p>
+                  </div>
+                  <div class="border-l-2 border-sage-300 pl-3.5">
+                    <p><strong class="text-ink">2015</strong> · Presentación de casos en sesiones clínicas internas para estudiantes del máster en psicoterapia. Grupo Luria, Madrid (3 horas).</p>
+                  </div>
+                  <div class="border-l-2 border-sage-300 pl-3.5">
+                    <p><strong class="text-ink">2013 – 2014</strong> · «Introducción a la psicoterapia psicodinámica», para residentes MIR, PIR y FIR. Instituto Psiquiátrico José Germain, Leganés (10 horas).</p>
+                  </div>
+                  <div class="border-l-2 border-sage-300 pl-3.5">
+                    <p><strong class="text-ink">2009</strong> · «Actualizaciones en psicopatología», módulo sobre trastornos neuróticos, para psicólogos en ejercicio. COP Castilla-La Mancha, Albacete (4 horas).</p>
+                  </div>
+                  <div class="border-l-2 border-sage-300 pl-3.5">
+                    <p><strong class="text-ink">2002</strong> · «Trastornos de la alimentación», para psicólogos en formación. Grupo Luria, Madrid (5 horas).</p>
+                  </div>
+                  <div class="border-l-2 border-sage-300 pl-3.5">
+                    <p><strong class="text-ink">2001</strong> · «Intervención breve en crisis», para psicólogos colegiados. Colegio Oficial de Psicólogos de Navarra, Pamplona (12 horas).</p>
+                  </div>
+                  <div class="border-l-2 border-sage-300 pl-3.5">
+                    <p><strong class="text-ink">2000</strong> · «Trastornos de la conducta alimentaria en niños y adolescentes», para residentes MIR y PIR. Diputación General de Aragón, Zaragoza (10 horas).</p>
+                  </div>
+                  <div class="border-l-2 border-sage-300 pl-3.5">
+                    <p><strong class="text-ink">2000</strong> · «Calidad de servicio al ciudadano en el contexto socioeducativo: desarrollo estratégico de la conducta en las organizaciones y técnicas de motivación», para profesionales sanitarios, educativos y sociales. Consejería de Sanidad de Castilla-La Mancha, Toledo (40 horas).</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Subbloque 2: Ámbito organizacional y educativo -->
+              <div>
+                <h3 class="font-serif text-lg font-semibold text-sage-700 mb-3 pb-1 border-b border-sage-200">Ámbito organizacional y educativo</h3>
+                <div class="space-y-3">
+                  <div class="border-l-2 border-sage-300 pl-3.5">
+                    <p><strong class="text-ink">2016</strong> · Seminario sobre acoso laboral y técnicas de entrevista para el comité de investigación de la empresa. El Corte Inglés, Madrid (8 horas).</p>
+                  </div>
+                  <div class="border-l-2 border-sage-300 pl-3.5">
+                    <p><strong class="text-ink">2016</strong> · Charlas sobre inteligencia emocional para el alumnado. Colegio Sagrado Corazón de Chamartín, Madrid (4 horas).</p>
+                  </div>
+                  <div class="border-l-2 border-sage-300 pl-3.5">
+                    <p><strong class="text-ink">2014</strong> · «Repensando la educación» y «Educar en valores», charlas para familias (5 horas), y orientación profesional sobre psicología para 4.º de ESO (2 horas). Colegio San Diego y San Vicente, Madrid.</p>
+                  </div>
+                  <div class="border-l-2 border-sage-300 pl-3.5">
+                    <p><strong class="text-ink">2003</strong> · «Habilidades de motivación en el ámbito geriátrico», para el personal del Centro Geriátrico Municipal. Ayuntamiento de Valladolid (18 horas).</p>
+                  </div>
+                  <div class="border-l-2 border-sage-300 pl-3.5">
+                    <p><strong class="text-ink">2001</strong> · Outdoor training para el programa de formación E-management. Instituto de Empresa, Colegio de Tecnologías e Información, Madrid (14 horas).</p>
+                  </div>
+                  <div class="border-l-2 border-sage-300 pl-3.5">
+                    <p><strong class="text-ink">2001</strong> · Outdoor training para el programa de formación en E-derecho. Instituto de Empresa, Colegio Jurídico, Madrid (14 horas).</p>
+                  </div>
+                  <div class="border-l-2 border-sage-300 pl-3.5">
+                    <p><strong class="text-ink">2000 – 2001</strong> · «Desarrollo estratégico de la conducta en las organizaciones, habilidades de comunicación, trabajo en equipo y manejo del estrés laboral», para auxiliares administrativos. Ayuntamiento de Valladolid (24 horas).</p>
+                  </div>
+                  <div class="border-l-2 border-sage-300 pl-3.5">
+                    <p><strong class="text-ink">2000 – 2001</strong> · «Habilidades de liderazgo, trabajo en equipo, autocontrol y desarrollo estratégico de la conducta organizacional», para el posgrado en Recursos Humanos. Escuela Europea de Negocios, Madrid (60 horas).</p>
+                  </div>
+                  <div class="border-l-2 border-sage-300 pl-3.5">
+                    <p><strong class="text-ink">2000</strong> · «Gestión del tiempo», programa in company para SEUR. Instituto de Empresa, Madrid (8 horas).</p>
+                  </div>
+                  <div class="border-l-2 border-sage-300 pl-3.5">
+                    <p><strong class="text-ink">2000</strong> · «Inteligencia emocional y trabajo en equipo», programa MBA Executive. Instituto de Empresa, Toledo (16 horas).</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Subbloque 3: Conferencias y comunicaciones -->
+              <div>
+                <h3 class="font-serif text-lg font-semibold text-sage-700 mb-3 pb-1 border-b border-sage-200">Conferencias y comunicaciones</h3>
+                <div class="space-y-3">
+                  <div class="border-l-2 border-sage-300 pl-3.5">
+                    <p><strong class="text-ink">2009</strong> · «Crisis, una oportunidad de cambio». III Jornada Psicología y Sociedad, COP Castilla-La Mancha, Ciudad Real.</p>
+                  </div>
+                  <div class="border-l-2 border-sage-300 pl-3.5">
+                    <p><strong class="text-ink">2007</strong> · «Conciliar es rentable para la persona». VI Congreso de la Asociación Mujer, Familia y Trabajo, Madrid.</p>
+                  </div>
+                  <div class="border-l-2 border-sage-300 pl-3.5">
+                    <p><strong class="text-ink">2000</strong> · «Towards a functional analysis of a complex personality disorder with severe OCD and chronic depression». 30.º Congreso de la European Association of Behavioural and Cognitive Psychotherapies, Granada.</p>
+                  </div>
+                  <div class="border-l-2 border-sage-300 pl-3.5">
+                    <p><strong class="text-ink">1999</strong> · «Treatment of compulsive skin picking in a complex personality disorder». 29.º Congreso de la European Association of Behavioural and Cognitive Psychotherapies, Dresde.</p>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </details>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- PIE DE PÁGINA "TARJETA DE VISITA" LIMPIO (SIN REPETIR LOGO)           -->
+  <!-- ===================================================================== -->
+  <footer class="bg-white border-t border-sage-200/80 mt-8 pb-20 sm:pb-10">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-6">
+      
+      <!-- Datos prácticos de contacto, dirección y horario -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pb-8 border-b border-sage-100">
+        
+        <!-- Contacto directo -->
+        <div class="bg-sage-50/70 rounded-2xl p-4 border border-sage-200/60">
+          <span class="text-[11px] uppercase tracking-wider text-sage-700 font-semibold block mb-1.5">Contacto directo</span>
+          <a href="https://wa.me/34616609920" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-base font-semibold text-ink hover:text-sage-700 transition-colors">
+            <span>WhatsApp: 616 60 99 20</span>
+          </a>
+          <div class="mt-1">
+            <a href="mailto:mmartajo@cop.es" class="text-sm text-ink-soft hover:text-sage-700 transition-colors">
+              mmartajo@cop.es
+            </a>
+          </div>
+        </div>
+
+        <!-- Dirección en Madrid -->
+        <div class="bg-sage-50/70 rounded-2xl p-4 border border-sage-200/60">
+          <span class="text-[11px] uppercase tracking-wider text-sage-700 font-semibold block mb-1.5">Dónde estoy</span>
+          <a href="https://maps.google.com/?q=Calle+Miguel+Angel+6,+28010+Madrid" target="_blank" rel="noopener noreferrer" class="group inline-flex items-start gap-2 text-sm sm:text-[15px] text-ink hover:text-sage-700 transition-colors">
+            <svg class="w-4 h-4 text-sage-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/>
+            </svg>
+            <span>
+              <strong class="font-medium block">Calle Miguel Ángel, 6</strong>
+              <span class="text-ink-soft text-xs">28010 Madrid · Ver en mapa ↗</span>
+            </span>
+          </a>
+        </div>
+
+        <!-- Horario de consulta -->
+        <div class="bg-sage-50/70 rounded-2xl p-4 border border-sage-200/60">
+          <span class="text-[11px] uppercase tracking-wider text-sage-700 font-semibold block mb-1.5">Horario de atención</span>
+          <div class="flex items-start gap-2 text-sm sm:text-[15px] text-ink">
+            <svg class="w-4 h-4 text-sage-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            <div>
+              <strong class="font-medium block">Lunes a viernes</strong>
+              <span class="text-ink-soft text-xs">De 9:00 a 21:00 h (con cita previa)</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Fila inferior limpia: Copyright y Aviso Legal -->
+      <div class="pt-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-ink-muted">
+        <p>© 2026 Marina Martín-Artajo · Todos los derechos reservados.</p>
+        <div class="flex items-center gap-4">
+          <button onclick="openLegalModal()" class="hover:text-ink underline underline-offset-2 transition-colors">
+            Aviso Legal y Política de Privacidad
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- BOTÓN FLOTANTE DISCRETO DE WHATSAPP                                   -->
+  <!-- ===================================================================== -->
+  <a 
+    href="https://wa.me/34616609920" 
+    target="_blank" 
+    rel="noopener noreferrer" 
+    aria-label="Contactar por WhatsApp al 616 60 99 20"
+    class="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 px-4 py-3 rounded-full bg-sage-600 hover:bg-sage-700 text-white text-xs sm:text-sm font-medium shadow-md hover:shadow-lg transition-all"
+  >
+    <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24">
+      <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+    </svg>
+    <span>WhatsApp</span>
+  </a>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL DISCRETO DE AVISO LEGAL Y PRIVACIDAD                            -->
+  <!-- ===================================================================== -->
+  <div id="legal-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/40 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[82vh] flex flex-col border border-sage-200 shadow-xl overflow-hidden">
+      <div class="px-6 py-4 border-b border-sage-100 flex items-center justify-between">
+        <h3 class="font-serif text-2xl font-semibold text-ink">Aviso Legal y Política de Privacidad</h3>
+        <button onclick="closeLegalModal()" aria-label="Cerrar ventana" class="w-8 h-8 rounded-full hover:bg-sage-100 flex items-center justify-center text-ink-soft hover:text-ink transition-colors">
+          ✕
+        </button>
+      </div>
+      <div class="cv-scroll p-6 overflow-y-auto space-y-4 text-sm text-ink/90 leading-relaxed">
+        <p><strong>1. Titularidad del sitio web</strong><br>
+        En cumplimiento del deber de información recogido en el artículo 10 de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y del Comercio Electrónico (LSSI-CE), se informa que este sitio web pertenece a <strong>Marina Martín-Artajo</strong>, Psicóloga General Sanitaria, colegiada en el Colegio Oficial de la Psicología de Madrid con el número <strong>M-15104</strong>, con consulta autorizada como Centro Sanitario por la Consejería de Sanidad de la Comunidad de Madrid con el número de registro <strong>CS11415</strong>, ubicada en <strong>Calle Miguel Ángel, 6, 28010 Madrid</strong>, teléfono <strong>616 60 99 20</strong> y correo electrónico <strong>mmartajo@cop.es</strong>.</p>
+        
+        <p><strong>2. Objeto y carácter informativo</strong><br>
+        La presente página web tiene carácter meramente informativo sobre los servicios profesionales de psicoterapia, psicología forense y docencia. La información publicada no sustituye en ningún caso el diagnóstico, consejo o tratamiento psicológico individualizado.</p>
+
+        <p><strong>3. Protección de datos personales (RGPD y LOPDGDD)</strong><br>
+        Este sitio web no utiliza cookies publicitarias ni recaba datos personales de forma automatizada mediante formularios web. Cuando la persona usuaria contacta voluntariamente por teléfono, WhatsApp o correo electrónico, sus datos serán tratados exclusivamente por Marina Martín-Artajo con la finalidad de atender su consulta o gestionar la cita solicitada, bajo el estricto deber de secreto profesional sanitario. Puede ejercer sus derechos de acceso, rectificación, supresión y oposición escribiendo a <strong>mmartajo@cop.es</strong>.</p>
+      </div>
+      <div class="px-6 py-3.5 bg-sage-50 border-t border-sage-100 flex justify-end">
+        <button onclick="closeLegalModal()" class="px-5 py-2 rounded-full bg-sage-500 hover:bg-sage-600 text-white text-sm font-medium transition-colors">
+          Cerrar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT DE NAVEGACIÓN, IMÁGENES Y MODAL LEGAL                      -->
+  <!-- ===================================================================== -->
+  <script>
+    // Cambio fluido entre las 4 pestañas
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-panel').forEach(panel => {
+        panel.classList.remove('active');
+      });
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.remove('active', 'bg-sage-200/80', 'text-ink', 'shadow-xs');
+        btn.classList.add('text-ink-soft');
+      });
+
+      const targetPanel = document.getElementById('tab-' + tabId);
+      if (targetPanel) {
+        targetPanel.classList.add('active');
+      }
+
+      const activeBtn = document.getElementById('nav-' + tabId);
+      if (activeBtn) {
+        activeBtn.classList.add('active', 'bg-sage-200/80', 'text-ink', 'shadow-xs');
+        activeBtn.classList.remove('text-ink-soft');
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Intenta cargar automáticamente .jpeg y .png si .jpg no existiera en la carpeta
+    function tryNextExtension(imgEl, baseName, fallbackId) {
+      const attempt = parseInt(imgEl.dataset.attempt || '0', 10);
+      const extensions = ['.jpeg', '.png', '.JPG', '.JPEG', '.PNG'];
+      if (attempt < extensions.length) {
+        imgEl.dataset.attempt = attempt + 1;
+        imgEl.src = baseName + extensions[attempt];
+      } else {
+        imgEl.style.display = 'none';
+        const fallback = document.getElementById(fallbackId);
+        if (fallback) fallback.classList.remove('hidden');
+      }
+    }
+
+    // Permite probar tus fotos locales al instante desde el ordenador
+    function previewLocalImage(event, imgId, fallbackId) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = document.getElementById(imgId);
+        const fallback = document.getElementById(fallbackId);
+        img.src = e.target.result;
+        img.style.display = 'block';
+        if (fallback) fallback.classList.add('hidden');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // Al publicar la web en un dominio real (http/https fuera de localhost/preview), oculta los botones de prueba automáticamente
+    (function autoHideToolsInProduction() {
+      const proto = window.location.protocol;
+      const host = window.location.hostname || '';
+      const isHttp = proto === 'http:' || proto === 'https:';
+      const isLocalOrPreview =
+        host === '' ||
+        host === 'localhost' ||
+        host === '127.0.0.1' ||
+        host.includes('googleusercontent') ||
+        host.includes('webcontainer') ||
+        host.includes('preview');
+
+      if (isHttp && !isLocalOrPreview) {
+        document.querySelectorAll('.local-preview-tool').forEach(el => {
+          el.style.display = 'none';
+        });
+      }
+    })();
+
+    // Modal de Aviso Legal
+    function openLegalModal() {
+      const modal = document.getElementById('legal-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeLegalModal() {
+      const modal = document.getElementById('legal-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closeLegalModal();
+    });
+  </script>
+</body>
+</html>
